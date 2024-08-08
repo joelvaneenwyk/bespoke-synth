@@ -1,29 +1,36 @@
+# Bespoke Synth
+
 [![Build Status](https://dev.azure.com/awwbees/BespokeSynth/_apis/build/status/BespokeSynth.BespokeSynth?branchName=main)](https://dev.azure.com/awwbees/BespokeSynth/_build/latest?definitionId=1&branchName=main)
 
-# Bespoke Synth
 A software modular synth that I've been building for myself since 2011, and now you can use it!
 
 [Nightly Build](https://github.com/BespokeSynth/BespokeSynth/releases/tag/Nightly) (updated every commit)
 
-You can find the most recent builds for Mac/Windows/Linux at http://bespokesynth.com, or in the [Releases](https://github.com/BespokeSynth/BespokeSynth/releases) section on GitHub.
+You can find the most recent builds for Mac/Windows/Linux at <http://bespokesynth.com>, or in the [Releases](https://github.com/BespokeSynth/BespokeSynth/releases) section on GitHub.
 
 Join the [Bespoke Discord](https://discord.gg/YdTMkvvpZZ) for support and to discuss with the community.
 
 ## Documentation
+
 * [Official documentation](https://www.bespokesynth.com/docs/)
 * [Searchable, community-written documentation](https://github.com/BespokeSynth/BespokeSynthDocs/wiki)
 
 ## Screenshot
+
 ![screenshot](screenshot-1.png)
 
 ## Basic Overview/Tutorial Video
+
 [![Bespoke Overview](https://img.youtube.com/vi/SYBc8X2IxqM/0.jpg)](https://www.youtube.com/watch?v=SYBc8X2IxqM)
-* https://youtu.be/SYBc8X2IxqM
+
+* <https://youtu.be/SYBc8X2IxqM>
 
 ### Quick Reference
+
 ![quick reference](bespoke_quick_reference.png)
 
 ### Features
+
 * live-patchable environment, so you can build while the music is playing
 * VST, VST3, LV2 hosting
 * Python livecoding
@@ -35,7 +42,8 @@ Join the [Bespoke Discord](https://discord.gg/YdTMkvvpZZ) for support and to dis
 [GNU GPL v3](LICENSE)
 
 ### Releases
-Sign up here to receive an email whenever I put out a new release: http://bespokesynth.substack.com/
+
+Sign up here to receive an email whenever I put out a new release: <http://bespokesynth.substack.com/>
 
 ### Building
 
@@ -54,7 +62,7 @@ This will produce a release build in `ignore/build/Source/BespokeSynth_artefacts
 
 There are a few useful options to the *first* cmake command which many folks choose to use.
 
-* `-DBESPOKE_VST2_SDK_LOCATION=/path/to/sdk` will activate VST2 hosting support in your built 
+* `-DBESPOKE_VST2_SDK_LOCATION=/path/to/sdk` will activate VST2 hosting support in your built
 copy of Bespoke if you have access to the VST SDK
 * `-DBESPOKE_ASIO_SDK_LOCATION=/path/to/sdk` (windows only) will activate ASIO support on windows in your built copy of Bespoke if you have access to the ASIO SDK
 * `-DBESPOKE_SPACEMOUSE_SDK_LOCATION=/path/to/sdk` (windows only) will activate SpaceMouse canvas navigation support on windows in your built copy of Bespoke if you have access to the SpaceMouse SDK
@@ -72,7 +80,7 @@ can use any directory name you want for a build or have multiple builds also.
 To be able to build you will need a few things, depending on your OS
 
 * All systems require an install of git
-* On Windows: 
+* On Windows:
   * Install Visual Studio 2019 Community Edition. When you install Visual Studio, make sure to include CLI tools and CMake, which are included in
     'Optional CLI support' and 'Toolset for Desktop' install bundles
   * Python from python.org

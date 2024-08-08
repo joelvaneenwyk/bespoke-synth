@@ -1,11 +1,11 @@
 # Bespoke stuff
 Release/Bespoke.app/*
-**/data/savestate/*
-**/data/loops/*
-**/data/samples/*
-**/data/.userprefs*
-**/data/tmp
-**/data/youtube.wav
+data/savestate/*
+data/loops/*
+data/samples/*
+data/.userprefs*
+data/tmp
+data/youtube.wav
 
 # Compiled Object files
 *.slo
@@ -56,14 +56,12 @@ xcuserdata/
 *.xccheckout
 *.xcscmblueprint
 
-
 *.DS_Store
 .AppleDouble
 .LSOverride
 
 # Icon must end with two \r
 Icon
-
 
 # Thumbnails
 ._*
@@ -409,3 +407,10 @@ run_cmake*.bat
 run_cmake*.sh
 
 scripts/installer_macOS/Bespoke-Mac.dmg
+
+.build/
+.mypy_cache/
+.git/
+.cspell/
+dist/
+.task/
