@@ -6,7 +6,7 @@ vars:
   BUILD_DIR_NAME: >-
     .build
   CMAKE_EXE_PATH: >-
-    {{.BUILD_DIR_NAME}}/Source/BespokeSynth_artefacts/Release/BespokeSynth.exe
+    {{.BUILD_DIR_NAME}}/source/BespokeSynth_artefacts/Release/BespokeSynth.exe
 
 tasks:
   default:
@@ -19,8 +19,8 @@ tasks:
     internal: true
     sources:
       - CMakeLists.txt
-      - Source/**/*.cpp
-      - Source/**/*.h
+      - source/**/*.cpp
+      - source/**/*.h
       - libs/CMakeLists.txt
       - libs/**/*.cpp
       - libs/**/*.h
