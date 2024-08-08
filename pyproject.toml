@@ -1,0 +1,42 @@
+[project]
+name = "bespokesynth"
+version = "0.1.0"
+description = "Add your description here"
+authors = [{ name = "Joel Van Eenwyk", email = "joel.vaneenwyk@gmail.com" }]
+dependencies = []
+readme = "README.md"
+requires-python = ">= 3.8"
+
+[build-system]
+requires = ["hatchling"]
+build-backend = "hatchling.build"
+
+[tool.rye]
+managed = true
+dev-dependencies = []
+
+[tool.ruff]
+line-length = 150
+indent-width = 3
+
+[tool.ruff.format]
+quote-style = "single"
+indent-style = "space"
+docstring-code-format = true
+exclude = [
+    ".mypy_cache/**",
+    ".venv/**",
+    "libs/ableton-link/**",
+    "libs/json/jsoncpp/**",
+    "libs/JUCE/**",
+    "libs/oddsound-mts/MTS-ESP/**",
+    "libs/pybind11/**",
+    "libs/readerwriterqueue/**",
+    "libs/tuning-library/**",
+]
+
+[tool.hatch.metadata]
+allow-direct-references = true
+
+[tool.hatch.build.targets.wheel]
+packages = ["src/bespokesynth"]
