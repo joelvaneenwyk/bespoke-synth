@@ -2,21 +2,47 @@
 
 version: '3'
 
+vars:
+  BUILD_DIR_NAME: >-
+    .build
+  CMAKE_EXE_PATH: >-
+    {{.BUILD_DIR_NAME}}/Source/BespokeSynth_artefacts/Release/BespokeSynth.exe
+
 tasks:
   default:
     cmds:
       - task: cmake-build
+      - task: msbuild
 
   cmake-build:
     deps: [git-submodule-init]
     internal: true
+    sources:
+      - CMakeLists.txt
+      - Source/**/*.cpp
+      - Source/**/*.h
+      - libs/CMakeLists.txt
+      - libs/**/*.cpp
+      - libs/**/*.h
+    generates:
+      - '{{.CMAKE_EXE_PATH}}'
     vars:
       CM_BUILD_CMAKE_PRESET: '{{ .CMAKE_PRESET | default "x64-windows" }}'
     cmds:
-      - cmd: cmake -S . -B .build
-      - cmd: cmake --build .build
-      - cmd: cmake --install .build --prefix ./bin/
-      - task: msbuild
+      - cmd: cmake -S "{{.TASKFILE_DIR}}" -B "{{joinPath .TASKFILE_DIR .BUILD_DIR_NAME}}"
+      - cmd: cmake --build "{{joinPath .TASKFILE_DIR .BUILD_DIR_NAME}}"
+
+  cmake-install:
+    deps: [cmake-build]
+    cmds:
+      - cmd: cmake --install "{{joinPath .TASKFILE_DIR .BUILD_DIR_NAME}}" --prefix "{{joinPath .TASKFILE_DIR "bin"}}"
+    
+  run:
+    deps: [cmake-install]
+    cmds:
+      - cmd: >-
+          cmd.exe /D /E:ON /C \
+            start "Bespoke Synth DEBUG" /D "{{joinPath .TASKFILE_DIR "bin"}}" "{{joinPath .TASKFILE_DIR .CMAKE_EXE_PATH}}"
 
   msbuild:
     aliases: [build, b]
