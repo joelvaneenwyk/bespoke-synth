@@ -13,7 +13,18 @@ build-backend = "hatchling.build"
 
 [tool.rye]
 managed = true
-dev-dependencies = []
+dev-dependencies = [
+    "isort>=5.13.2",
+    "ruff>=0.5.7",
+    "pyright>=1.1.375",
+    "pytest>=8.3.2",
+    "setuptools>=42",
+    "cmake>=3.18",
+    "ninja>=1.11.1.1",
+]
+
+[tool.rye.workspace]
+workspaces = ["libs/pybind11", "libs/pybind11/tools"]
 
 [tool.ruff]
 line-length = 150
