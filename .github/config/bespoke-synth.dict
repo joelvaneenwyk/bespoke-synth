@@ -30,6 +30,7 @@ ignoreable
 Installshield
 instrumentscli
 ipch
+isort
 jsoncpp
 JUCE
 livecoding
@@ -55,9 +56,11 @@ publishproj
 publishsettings
 pybind
 pycache
+pyright
 readerwriterqueue
 savestate
 schemaview
+setuptools
 Silverlight
 smod
 SPACEMOUSE

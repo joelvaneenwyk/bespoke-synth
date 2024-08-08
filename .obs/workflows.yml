@@ -1,7 +1,7 @@
 workflow:
   steps:
     - trigger_services:
-         project: home:bespokesynth
-         package: bespokesynth-nightly
+        project: home:bespokesynth
+        package: bespokesynth-nightly
   filters:
-         event: push
+    event: push
