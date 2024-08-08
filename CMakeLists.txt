@@ -108,4 +108,4 @@ if (BESPOKE_VST2_SDK_LOCATION)
 endif()
 
 add_subdirectory(libs)
-add_subdirectory(Source)
+add_subdirectory(source)

@@ -48,11 +48,11 @@ tasks:
     aliases: [build, b]
     silent: true
     vars:
-      SOLUTIONS:
-        - libs/JUCE/extras/Projucer/Builds/VisualStudio2022/Projucer.sln
+      SOLUTIONS: >-
+        libs/JUCE/extras/Projucer/Builds/VisualStudio2022/Projucer.sln
       DEFAULT_CONFIG: Release
       DEFAULT_PLATFORM: x64
-      DEFAULT_SOLUTION: '{{index .SOLUTIONS 0}}'
+      DEFAULT_SOLUTION: '{{index (split "\n" .SOLUTIONS) 0}}'
       MSBUILD:
         sh: | # shell
           strings=("Preview" "Enterprise" "Professional" "Community")
