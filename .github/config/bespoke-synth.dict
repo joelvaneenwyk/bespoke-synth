@@ -36,6 +36,7 @@ JUCE
 livecoding
 msbuild
 MSBUILD
+MSVC
 mypy
 notesequencer
 ntvs
