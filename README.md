@@ -58,7 +58,7 @@ cmake -Bignore/build -DCMAKE_BUILD_TYPE=Release
 cmake --build ignore/build --parallel 4 --config Release
 ```
 
-This will produce a release build in `ignore/build/Source/BespokeSynth_artefacts`.
+This will produce a release build in `ignore/build/source/BespokeSynth_artefacts`.
 
 There are a few useful options to the *first* cmake command which many folks choose to use.
 

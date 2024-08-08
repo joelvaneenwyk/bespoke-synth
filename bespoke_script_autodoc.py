@@ -9,7 +9,7 @@ def extractParamString(group, skipFirst):
    paramString = " ".join(params)
    return paramString
 
-sourceFile = open("Source/ScriptModule_PythonInterface.i")
+sourceFile = open("source/ScriptModule_PythonInterface.i")
 lines = sourceFile.readlines()
 docOutput = []
 stubOutput = {}
@@ -42,7 +42,7 @@ for line in lines:
       docLine("   instance:")
       inStaticMethods = False
       stubLine(currentModule, "class "+currentModule+":")
-   
+
    m = re.match(".*///(.*)",line)
    if m:
       docLine(tab+"   "+m.group(1))
