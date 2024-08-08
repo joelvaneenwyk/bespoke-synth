@@ -1,0 +1,11 @@
+version: "0.2"
+ignorePaths:
+  - .git/
+  - .build/
+  - .mypy_cache/
+dictionaryDefinitions:
+  - name: bespoke-synth
+    path: ./.github/config/bespoke-synth.dict
+    addWords: true
+dictionaries:
+  - bespoke-synth
