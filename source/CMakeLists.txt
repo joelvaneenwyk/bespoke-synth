@@ -913,7 +913,7 @@ endif()
 add_custom_target(code-quality-pipeline-checks)
 
 # Clang Format checks
-set(CLANG_FORMAT_DIRS Source)
+set(CLANG_FORMAT_DIRS source)
 set(CLANG_FORMAT_EXTS cpp h)
 foreach(dir ${CLANG_FORMAT_DIRS})
   foreach(ext ${CLANG_FORMAT_EXTS})
