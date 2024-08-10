@@ -4,6 +4,10 @@ All notable changes to this project will be documented in this file.
 
 The format is based on [Keep a Changelog](https://keepachangelog.com/en/1.0.0/).
 
+## [Unreleased]
+
+...
+
 ## [1.2.1] - 2023-09-16
 
 ### Added
@@ -14,7 +18,6 @@ The format is based on [Keep a Changelog](https://keepachangelog.com/en/1.0.0/).
 - Added buffershuffler features: fourtet effect and ability to only play when triggered
 - Added new "cable_alpha" option in settings and in the `globalcontrols` module that allows you to reduce cables opacity to nearly invisible
 - Added an option to wrap mouse around when panning canvas
-
 
 ### Changed
 
@@ -27,7 +30,6 @@ The format is based on [Keep a Changelog](https://keepachangelog.com/en/1.0.0/).
 - Adjusted background color alpha of `prefab` to make it less imposing-looking
 - Changed how pulse width parameter affects sawtooth wave
 
-
 ### Fixed
 
 - Fixed an issue where savestates with `effectchain` modules saved prior to the 2022-11-25 build would not load
@@ -38,10 +40,9 @@ The format is based on [Keep a Changelog](https://keepachangelog.com/en/1.0.0/).
 - Fixed a bug in the cosine window of the granulators that caused clicky noises at the end of grains
 - Fixed a deadlock by upgrading JUCE that was causing startup hangs on MacOS 13
 
-
 ## [1.2.0] - 2023-07-13
 
-### Added 
+### Added
 
 - Added button to the `abletonlink` module to allow users to align their measure count phase with peers
 - Added checkboxes to enable deterministic modes on `notechance` and `pulsechance`
@@ -105,7 +106,6 @@ The format is based on [Keep a Changelog](https://keepachangelog.com/en/1.0.0/).
 - Added slider mode to valuesetter, for easier modulation
 - Added more parameters to script's midicontroller.set_connection()
 
-
 ### Changed
 
 - Don't clear `looperrecorder` input buffer when committing to a `looper`
@@ -129,7 +129,7 @@ The format is based on [Keep a Changelog](https://keepachangelog.com/en/1.0.0/).
 - Sort the file list in the vstplugin's preset dropdown.
 - Renamed `presets` to `snapshots`, to better reflect what the module does
 - Allow the OSC control messages to work in percentage mode.
-- Select all text when tabbing through text entries 
+- Select all text when tabbing through text entries
 - Make dropdowns close if you click the dropdown again
 - If the current savestate filename is known use it in the prefix for multitrack recorder bounces
 - Allowed changing the number of filter options in the notesorter module
@@ -172,7 +172,6 @@ The format is based on [Keep a Changelog](https://keepachangelog.com/en/1.0.0/).
 - `Sampleplayer` accepts pulse input
 - Show raw values when showing last `midicontroller` input
 
-
 ### Fixed
 
 - Fixed `basiceq` not saving state
@@ -190,7 +189,7 @@ The format is based on [Keep a Changelog](https://keepachangelog.com/en/1.0.0/).
 - Fixed a bug where `LFO` and `EnvelopeEditor` modules would not restore their minimized state
 - Fixed a bug where the `midioutput` would not correctly handle the UseVoiceAsChannel setting for modulation.
 - Fixed a bug where the ramper would never reach its target value
-- Fixed push2control not saving bookmarks and favorites 
+- Fixed push2control not saving bookmarks and favorites
 - Fixed that prefabs (or containers) were saving twice
 - Fixed EnvelopeEditor modulation when minimized
 - Hard limit the number of `effectchain` modules instead of a crashing
@@ -202,7 +201,7 @@ The format is based on [Keep a Changelog](https://keepachangelog.com/en/1.0.0/).
 - Made file extensions mostly case insensitive on all platforms
 - Refresh the file list in a `vstplugin` so that MIDI/OSC and other modulation work on load.
 - Fixed a bug where note off's would turn off all notes with the same pitch even when specific voice id's were used
-- Don't light up `notefilter` when velocity 0 is received 
+- Don't light up `notefilter` when velocity 0 is received
 - Fixed issues clicking cables inside `prefab`s
 - Fixed 0 velocity note input setting preset
 - Fixed `pumper` envelope not attacking properly
@@ -226,7 +225,7 @@ The format is based on [Keep a Changelog](https://keepachangelog.com/en/1.0.0/).
 - Don't allow `prefab` recursion (allowing it does not work correctly in many ways)
 - Fixed issue where send's second target could get auto-assigned
 - Fixed issue where you can use grid-snapping to drag a `prefab` into itself
-- Fixed `notesequencer` sending note-off at wrong time in lookahead mode 
+- Fixed `notesequencer` sending note-off at wrong time in lookahead mode
 - Fixed input audio not working correctly when using oversampling
 - Fixed issue where `presets` didn't load properly if pointed at large grids
 - Fixed crash when saving a `sampler` at one sample rate and loading the project at a different sample rate
@@ -236,7 +235,7 @@ The format is based on [Keep a Changelog](https://keepachangelog.com/en/1.0.0/).
 - Fixed global oversampling issues
 - Fixed syntax highlighting issue where comments not drawing in script
 - Fixed basiceqs grid, which wasn't accepting clicks
-- Fixed bug where midicontroller grid cables couldn't be connected 
+- Fixed bug where midicontroller grid cables couldn't be connected
 - Handle param rename events from plugins
 - Fixed deadlock when loading VCV Rack plugin and opening GUI
 - Fixed modulator range not being set when attaching a modulator to a non-floatslider control
@@ -274,19 +273,16 @@ The format is based on [Keep a Changelog](https://keepachangelog.com/en/1.0.0/).
 - Fixed `m185sequencer` playing notes when all lengths are zero
 - Fixed relative paths being busted when using `presets` within `prefab`s
 - Fixed crash when clicking "add" on `midicontroller` in list mode in certain scenario
-- Improve midicontroller infinite encoder support 
-
+- Improve midicontroller infinite encoder support
 
 ### Removed
 
 - Removed the `drumsequencer` presets, and replace them with a "clear" button
 - Removed a few options that were completely ignored in the `oscillator` module
 
-
 ### Security
 
 - Security fix: allow users to review python scripts before running them
-
 
 ## [1.1.0] - 2021-11-16
 
@@ -296,7 +292,7 @@ The format is based on [Keep a Changelog](https://keepachangelog.com/en/1.0.0/).
 - Added user preferences to disable/increase motion trails
 - Added macos signed build
 - Allow mouse offset customization
-- Added script controls to get and set module info 
+- Added script controls to get and set module info
 - Added user prefs to allow users to increase max channel count
 - Added a VSTPlugin "Panic" button
 - Added "copy build info" button to help menu
@@ -306,7 +302,7 @@ The format is based on [Keep a Changelog](https://keepachangelog.com/en/1.0.0/).
 - Added `notetable` module
 - Added `notetoggle` module
 - Allow `radiosequencer`s to enable multiple outputs at a time
-- Added checkbox to allow `sampleplayer` cues to stop on note-off 
+- Added checkbox to allow `sampleplayer` cues to stop on note-off
 - Added ability to lock `drumsequencer` rows to avoid randomness
 - Hint that modulators can be dragged vertically to adjust min value
 - Added category pages to settings menu
@@ -377,15 +373,15 @@ The format is based on [Keep a Changelog](https://keepachangelog.com/en/1.0.0/).
 - Fixed a number of `prefab` issues
 - Fixed bespoke starting up with a window size larger than the display
 - Fixed multiple `notecanvas` issues
-- Fixed control cable disconnects via backspace 
+- Fixed control cable disconnects via backspace
 - When there is a hovered UI control, force the mouse to interact with it
 - Fixed deadlock on mac startup from yesterday's user preferences change
 - Fixed dropdown drawing issues on push2
 - Fixed crash when user preferences has unexpected JSON
 - Fixed issue where clicking the triangle menu caused the module to get dragged around
 - Fixed up some weirdness in settings UI with prefs that require restart
-- Fixed recent mistake that was preventing old script BSKs from loading 
-- Make scripts properly reload multiple note outputs 
+- Fixed recent mistake that was preventing old script BSKs from loading
+- Make scripts properly reload multiple note outputs
 - Fixed missing first notes on `notecanvas` when resetting the `transport`
 - Fixed sliders on `notesequencer` overlapping
 - Fixed mousewheel scroll behavior being broken on textentry
@@ -404,7 +400,6 @@ The format is based on [Keep a Changelog](https://keepachangelog.com/en/1.0.0/).
 
 - Get rid of functionality where you could click a title bar to stick it to the cursor
 - Remove old smoothing from `signalgenerator` so now it can be modulated sharply and accurately
-
 
 ## [1.0.0] - 2021-09-14
 
