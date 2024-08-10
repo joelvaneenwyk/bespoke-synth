@@ -1,18 +1,34 @@
 # https://taskfile.dev
 
-version: '3'
+version: "3"
 
 vars:
   BUILD_DIR_NAME: >-
     .build
   CMAKE_EXE_PATH: >-
-    {{.BUILD_DIR_NAME}}/source/BespokeSynth_artefacts/Release/BespokeSynth.exe
+    {{.BUILD_DIR_NAME}}/source/BespokeSynth_artefacts/Release/BespokeSynth{{exeExt}}
 
 tasks:
   default:
     cmds:
+      - task: build
+
+  build:
+    cmds:
       - task: cmake-build
       - task: msbuild
+
+  clean:
+    cmds:
+      - cmd: rm -rf "{{joinPath .TASKFILE_DIR .BUILD_DIR_NAME}}"
+        platforms: [linux, darwin]
+      - cmd: rm -rf "{{joinPath .TASKFILE_DIR "bin"}}"
+        platforms: [linux, darwin]
+
+  rebuild:
+    deps: [clean]
+    cmds:
+      - task: build
 
   cmake-build:
     deps: [git-submodule-init]
@@ -25,27 +41,33 @@ tasks:
       - libs/**/*.cpp
       - libs/**/*.h
     generates:
-      - '{{.CMAKE_EXE_PATH}}'
+      - "{{.CMAKE_EXE_PATH}}"
     vars:
       CM_BUILD_CMAKE_PRESET: '{{ .CMAKE_PRESET | default "x64-windows" }}'
     cmds:
-      - cmd: cmake -S "{{.TASKFILE_DIR}}" -B "{{joinPath .TASKFILE_DIR .BUILD_DIR_NAME}}"
-      - cmd: cmake --build "{{joinPath .TASKFILE_DIR .BUILD_DIR_NAME}}"
+      - cmd: |
+          cmake -S "{{.TASKFILE_DIR}}" -B "{{joinPath .TASKFILE_DIR .BUILD_DIR_NAME}}" -G Ninja
+      - cmd: |
+          cmake --build "{{joinPath .TASKFILE_DIR .BUILD_DIR_NAME}}" --parallel
 
   cmake-install:
     deps: [cmake-build]
     cmds:
       - cmd: cmake --install "{{joinPath .TASKFILE_DIR .BUILD_DIR_NAME}}" --prefix "{{joinPath .TASKFILE_DIR "bin"}}"
-    
+
   run:
     deps: [cmake-install]
+    vars:
+      RUN_WINDOWS: cmd.exe /D /E:ON /C start "Bespoke Synth DEBUG" /D "{{joinPath .TASKFILE_DIR "bin"}}"
+      RUN_BASH: bash -c
+      RUN: '{{if eq OS "windows"}}{{.RUN_WINDOWS}}{{else}}{{.RUN_BASH}}{{end}}'
     cmds:
       - cmd: >-
-          cmd.exe /D /E:ON /C \
-            start "Bespoke Synth DEBUG" /D "{{joinPath .TASKFILE_DIR "bin"}}" "{{joinPath .TASKFILE_DIR .CMAKE_EXE_PATH}}"
+          {{.RUN}} "{{joinPath .TASKFILE_DIR .CMAKE_EXE_PATH}}"
 
   msbuild:
     aliases: [build, b]
+    platforms: [windows]
     silent: true
     vars:
       SOLUTIONS: >-
@@ -64,9 +86,9 @@ tasks:
               break
             fi
           done
-      MSBUILD_CONFIG: '{{ .CONFIG | default .DEFAULT_CONFIG }}'
-      MSBUILD_SOLUTION: '{{ joinPath .TASKFILE_DIR (.SOLUTION | default .DEFAULT_SOLUTION) }}'
-      MSBUILD_PLATFORM: '{{ .PLATFORM | default .DEFAULT_PLATFORM }}'
+      MSBUILD_CONFIG: "{{ .CONFIG | default .DEFAULT_CONFIG }}"
+      MSBUILD_SOLUTION: "{{ joinPath .TASKFILE_DIR (.SOLUTION | default .DEFAULT_SOLUTION) }}"
+      MSBUILD_PLATFORM: "{{ .PLATFORM | default .DEFAULT_PLATFORM }}"
     cmds:
       - cmd: echo "Building '{{ .MSBUILD_SOLUTION }}' with '{{ .MSBUILD_CONFIG }}' configuration."
       - cmd: >-
