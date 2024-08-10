@@ -1,0 +1,7 @@
+libs/JUCE/
+libs/pybind11/
+libs/tuning-library/
+libs/oddsound-mts/MTS-ESP/
+libs/json/jsoncpp/
+libs/ableton-link/
+libs/readerwriterqueue/
